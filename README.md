@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NirmanTrack
 
-## Getting Started
+Mobile-first SaaS platform for construction project reporting and infrastructure progress management, focused on Indian government and contractor workflows.
 
-First, run the development server:
+## Features
+
+- **Project Management** — Create projects (Road, Bridge, Pipeline, Building, Drainage, Smart City), assign engineers, track timelines
+- **Daily Site Reporting** — Mobile-optimized forms with work categories, progress %, weather, delays, and notes
+- **GPS Verification** — Geo-tagged submissions with on-site radius validation to prevent fake reporting
+- **Live Camera Capture** — Rejects old gallery uploads; compresses photos for low bandwidth
+- **Material Tracking** — Cement, steel, sand, gravel, concrete, pipes, fuel, machinery with balance alerts
+- **Photo Documentation** — Geo-tagged site gallery with daily progress timeline
+- **PDF Reports** — Auto-generate daily site reports for export
+- **Supervisor Dashboard** — Charts, project progress, engineer productivity, pending approvals
+- **Approval Workflow** — Supervisors approve/reject reports with notifications
+- **Offline Mode** — IndexedDB storage with auto-sync when online
+- **Multi-language** — English, Hindi (हिंदी), Marathi (मराठी) with voice input support
+- **Role-based Access** — Admin, Site Engineer, Supervisor, Contractor, Project Manager, Municipal Officer
+
+## Tech Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS 4
+- Prisma + SQLite (swap to PostgreSQL for production)
+- NextAuth.js v5
+- Dexie.js (offline storage)
+- Recharts (dashboard analytics)
+- jsPDF (report generation)
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Setup database and seed demo data
+npm run db:setup
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@nirmantrack.in | admin123 |
+| Site Engineer | engineer@nirmantrack.in | engineer123 |
+| Supervisor | supervisor@nirmantrack.in | supervisor123 |
+| Contractor | contractor@nirmantrack.in | contractor123 |
 
-## Learn More
+## SaaS Pricing Tiers
 
-To learn more about Next.js, take a look at the following resources:
+| Tier | Price/month | Projects | Users |
+|------|-------------|----------|-------|
+| Small Contractor | ₹2,000 | 3 | 5 |
+| Medium Infra | ₹15,000 | 15 | 25 |
+| Government Dept | ₹50,000 | 50 | 100 |
+| Enterprise | ₹1,00,000 | 999 | 500 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="your-secret-key"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-## Deploy on Vercel
+## Production Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace SQLite with PostgreSQL for production
+- Configure S3/Cloudinary for photo storage (currently base64 for demo)
+- Add WhatsApp Business API and SMTP for notifications
+- Deploy as PWA for mobile field usage
+- Set strong `AUTH_SECRET` in production

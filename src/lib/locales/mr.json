@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "निर्माणट्रॅक",
+    "tagline": "बांधकाम प्रगती व्यवस्थापन"
+  },
+  "nav": {
+    "dashboard": "डॅशबोर्ड",
+    "projects": "प्रकल्प",
+    "reports": "अहवाल",
+    "materials": "साहित्य",
+    "photos": "फोटो",
+    "approvals": "मंजुरी",
+    "users": "वापरकर्ते",
+    "settings": "सेटिंग्ज",
+    "logout": "लॉग आउट"
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन",
+    "welcome": "परत स्वागत आहे"
+  },
+  "dashboard": {
+    "title": "पर्यवेक्षक डॅशबोर्ड",
+    "totalProjects": "एकूण प्रकल्प",
+    "delayedProjects": "विलंबित",
+    "dailyActivity": "आजचे अहवाल",
+    "pendingApprovals": "प्रलंबित मंजुरी",
+    "completionRate": "सरासरी पूर्णता",
+    "recentActivity": "अलीकडील क्रियाकलाप"
+  },
+  "projects": {
+    "title": "प्रकल्प",
+    "new": "नवीन प्रकल्प",
+    "type": "प्रकल्प प्रकार",
+    "location": "स्थान",
+    "timeline": "वेळापत्रक",
+    "contractor": "ठेकेदार",
+    "progress": "प्रगती",
+    "status": "स्थिती",
+    "assignEngineers": "अभियंते नियुक्त करा"
+  },
+  "reports": {
+    "title": "दैनिक अहवाल",
+    "new": "नवीन अहवाल",
+    "submit": "अहवाल सादर करा",
+    "date": "तारीख",
+    "siteLocation": "साइट स्थान",
+    "workCategory": "काम श्रेणी",
+    "progressPct": "प्रगती %",
+    "weather": "हवामान",
+    "delayReason": "विलंब कारण",
+    "notes": "टिप्पण्या",
+    "photos": "फोटो",
+    "gpsVerified": "GPS सत्यापित",
+    "offlineSaved": "ऑफलाइन जतन — ऑनलाइन झाल्यावर सिंक होईल",
+    "capturePhoto": "फोटो घ्या",
+    "liveCameraOnly": "थेट कॅमेरा कॅप्चर आवश्यक"
+  },
+  "materials": {
+    "title": "साहित्य ट्रॅकिंग",
+    "incoming": "आगमन",
+    "usage": "वापर",
+    "balance": "शेष",
+    "vendor": "विक्रेता",
+    "quantity": "प्रमाण",
+    "shortage": "कमी स्टॉक सूचना"
+  },
+  "common": {
+    "save": "जतन करा",
+    "cancel": "रद्द",
+    "delete": "हटवा",
+    "edit": "संपादन",
+    "view": "पहा",
+    "approve": "मंजूर",
+    "reject": "नाकार",
+    "export": "निर्यात",
+    "loading": "लोड होत आहे...",
+    "noData": "डेटा नाही",
+    "offline": "तुम्ही ऑफलाइन आहात",
+    "online": "परत ऑनलाइन",
+    "sync": "आता सिंक करा",
+    "search": "शोध"
+  }
+}

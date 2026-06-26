@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SITE_ENGINEER
+  SUPERVISOR
+  CONTRACTOR
+  PROJECT_MANAGER
+  MUNICIPAL_OFFICER
+}
+
+enum ProjectType {
+  ROAD
+  BRIDGE
+  PIPELINE
+  BUILDING
+  DRAINAGE
+  SMART_CITY
+}
+
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  DELAYED
+}
+
+enum ReportStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum MaterialType {
+  CEMENT
+  STEEL
+  SAND
+  GRAVEL
+  CONCRETE
+  PIPES
+  FUEL
+  MACHINERY
+}
+
+enum MaterialEntryType {
+  INCOMING
+  USAGE
+}
+
+enum NotificationType {
+  DAILY_REMINDER
+  DELAY_ALERT
+  MISSING_REPORT
+  MATERIAL_SHORTAGE
+  APPROVAL_PENDING
+  REPORT_APPROVED
+  REPORT_REJECTED
+}
+
+enum SubscriptionTier {
+  SMALL
+  MEDIUM
+  GOVERNMENT
+  ENTERPRISE
+}
+
+model Organization {
+  id               String           @id @default(cuid())
+  name             String
+  subscriptionTier SubscriptionTier @default(SMALL)
+  maxProjects      Int              @default(5)
+  maxUsers         Int              @default(10)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  users            User[]
+  projects         Project[]
+}
+
+model User {
+  id             String               @id @default(cuid())
+  email          String               @unique
+  password       String
+  name           String
+  phone          String?
+  role           UserRole             @default(SITE_ENGINEER)
+  language       String               @default("en")
+  organizationId String
+  organization   Organization         @relation(fields: [organizationId], references: [id])
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  assignments    ProjectAssignment[]
+  reports        DailyReport[]
+  approvals      DailyReport[]        @relation("ApprovedBy")
+  notifications  Notification[]
+}
+
+model Project {
+  id               String              @id @default(cuid())
+  name             String
+  code             String              @unique
+  type             ProjectType
+  status           ProjectStatus       @default(PLANNING)
+  description      String?
+  location         String
+  latitude         Float?
+  longitude        Float?
+  geoRadiusMeters  Int                 @default(500)
+  startDate        DateTime
+  endDate          DateTime
+  completionPct    Float               @default(0)
+  contractorName   String?
+  contractorPhone  String?
+  contractorEmail  String?
+  budget           Float?
+  organizationId   String
+  organization     Organization        @relation(fields: [organizationId], references: [id])
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  assignments      ProjectAssignment[]
+  reports          DailyReport[]
+  materials        Material[]
+  materialEntries  MaterialEntry[]
+}
+
+model ProjectAssignment {
+  id        String   @id @default(cuid())
+  projectId String
+  userId    String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedAt DateTime @default(now())
+
+  @@unique([projectId, userId])
+}
+
+model DailyReport {
+  id                String         @id @default(cuid())
+  projectId         String
+  submittedById     String
+  reportDate        DateTime
+  siteLocation      String
+  workCategory      String
+  progressPct       Float
+  quantityCompleted String?
+  weatherCondition  String?
+  delayReason       String?
+  notes             String?
+  latitude          Float
+  longitude         Float
+  deviceInfo        String?
+  capturedAt        DateTime
+  status            ReportStatus   @default(SUBMITTED)
+  approvedById      String?
+  approvedAt        DateTime?
+  rejectionReason   String?
+  isOfflineSync     Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  project           Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  submittedBy       User           @relation(fields: [submittedById], references: [id])
+  approvedBy        User?          @relation("ApprovedBy", fields: [approvedById], references: [id])
+  photos            ReportPhoto[]
+}
+
+model ReportPhoto {
+  id          String      @id @default(cuid())
+  reportId    String
+  url         String
+  caption     String?
+  photoType   String      @default("progress")
+  latitude    Float?
+  longitude   Float?
+  capturedAt  DateTime
+  createdAt   DateTime    @default(now())
+  report      DailyReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
+
+model Material {
+  id           String          @id @default(cuid())
+  projectId    String
+  type         MaterialType
+  unit         String
+  totalReceived Float          @default(0)
+  totalUsed    Float           @default(0)
+  balance      Float           @default(0)
+  minThreshold Float           @default(0)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  project      Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  entries      MaterialEntry[]
+
+  @@unique([projectId, type])
+}
+
+model MaterialEntry {
+  id          String            @id @default(cuid())
+  materialId  String
+  projectId   String
+  entryType   MaterialEntryType
+  quantity    Float
+  vendorName  String?
+  vendorPhone String?
+  invoiceNo   String?
+  notes       String?
+  entryDate   DateTime          @default(now())
+  createdAt   DateTime          @default(now())
+  material    Material          @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  project     Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  read      Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "निर्माणट्रैक",
+    "tagline": "निर्माण प्रगति प्रबंधन"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "projects": "परियोजनाएं",
+    "reports": "रिपोर्ट",
+    "materials": "सामग्री",
+    "photos": "फोटो",
+    "approvals": "अनुमोदन",
+    "users": "उपयोगकर्ता",
+    "settings": "सेटिंग्स",
+    "logout": "लॉग आउट"
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन",
+    "welcome": "वापसी पर स्वागत है"
+  },
+  "dashboard": {
+    "title": "पर्यवेक्षक डैशबोर्ड",
+    "totalProjects": "कुल परियोजनाएं",
+    "delayedProjects": "विलंबित",
+    "dailyActivity": "आज की रिपोर्ट",
+    "pendingApprovals": "लंबित अनुमोदन",
+    "completionRate": "औसत पूर्णता",
+    "recentActivity": "हाल की गतिविधि"
+  },
+  "projects": {
+    "title": "परियोजनाएं",
+    "new": "नई परियोजना",
+    "type": "परियोजना प्रकार",
+    "location": "स्थान",
+    "timeline": "समयसीमा",
+    "contractor": "ठेकेदार",
+    "progress": "प्रगति",
+    "status": "स्थिति",
+    "assignEngineers": "इंजीनियर नियुक्त करें"
+  },
+  "reports": {
+    "title": "दैनिक रिपोर्ट",
+    "new": "नई रिपोर्ट",
+    "submit": "रिपोर्ट जमा करें",
+    "date": "तारीख",
+    "siteLocation": "साइट स्थान",
+    "workCategory": "कार्य श्रेणी",
+    "progressPct": "प्रगति %",
+    "weather": "मौसम",
+    "delayReason": "विलंब का कारण",
+    "notes": "टिप्पणियां",
+    "photos": "फोटो",
+    "gpsVerified": "GPS सत्यापित",
+    "offlineSaved": "ऑफलाइन सहेजा — ऑनलाइन होने पर सिंक होगा",
+    "capturePhoto": "फोटो लें",
+    "liveCameraOnly": "लाइव कैमरा कैप्चर आवश्यक"
+  },
+  "materials": {
+    "title": "सामग्री ट्रैकिंग",
+    "incoming": "आगमन",
+    "usage": "उपयोग",
+    "balance": "शेष",
+    "vendor": "विक्रेता",
+    "quantity": "मात्रा",
+    "shortage": "कम स्टॉक चेतावनी"
+  },
+  "common": {
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "delete": "हटाएं",
+    "edit": "संपादित",
+    "view": "देखें",
+    "approve": "अनुमोदित",
+    "reject": "अस्वीकार",
+    "export": "निर्यात",
+    "loading": "लोड हो रहा है...",
+    "noData": "कोई डेटा नहीं",
+    "offline": "आप ऑफलाइन हैं",
+    "online": "वापस ऑनलाइन",
+    "sync": "अभी सिंक करें",
+    "search": "खोजें"
+  }
+}

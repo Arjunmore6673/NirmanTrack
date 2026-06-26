@@ -1,65 +1,84 @@
-import Image from "next/image";
+import Link from "next/link";
+import { HardHat, MapPin, Shield, Wifi, FileText, Package } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SUBSCRIPTION_TIERS } from "@/lib/constants";
+import { formatCurrency } from "@/lib/utils";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-slate-200 px-4 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-600 text-white">
+              <HardHat className="h-5 w-5" />
+            </div>
+            <span className="text-xl font-bold">NirmanTrack</span>
+          </div>
+          <Link href="/login">
+            <Button>Login</Button>
+          </Link>
+        </div>
+      </header>
+
+      <section className="bg-gradient-to-b from-orange-50 to-white px-4 py-16 text-center">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-4xl font-bold text-slate-900 sm:text-5xl">
+            Construction Progress Management for India
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 text-lg text-slate-600">
+            Digitize daily site reporting, GPS-verified progress tracking, material management,
+            and supervisor dashboards — built for PWD, contractors, and infrastructure companies.
           </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <Link href="/login">
+              <Button size="lg" className="w-full sm:w-auto">Get Started</Button>
+            </Link>
+            <Link href="/login">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto">View Demo</Button>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center text-2xl font-bold mb-10">Built for Field Teams</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { icon: MapPin, title: "GPS Verification", desc: "Prevent fake reporting with geo-tagged, timestamped submissions" },
+            { icon: FileText, title: "Daily Reports", desc: "Fast mobile data entry with voice input in Hindi, Marathi & English" },
+            { icon: Package, title: "Material Tracking", desc: "Track cement, steel, sand usage with vendor details and balance alerts" },
+            { icon: Shield, title: "Supervisor Approvals", desc: "Real-time approval workflow with audit trail" },
+            { icon: Wifi, title: "Offline Mode", desc: "Works in remote sites — auto-syncs when connected" },
+            { icon: HardHat, title: "PDF Reports", desc: "Auto-generate daily, weekly, and inspection reports" },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="rounded-2xl border border-slate-200 p-6">
+              <Icon className="h-8 w-8 text-orange-600 mb-3" />
+              <h3 className="font-semibold text-lg">{title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{desc}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      <section className="bg-slate-50 px-4 py-16">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="text-2xl font-bold mb-8">Simple SaaS Pricing</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.entries(SUBSCRIPTION_TIERS).map(([key, tier]) => (
+              <div key={key} className="rounded-2xl bg-white border border-slate-200 p-6">
+                <h3 className="font-semibold">{tier.name}</h3>
+                <p className="mt-2 text-2xl font-bold text-orange-600">{formatCurrency(tier.price)}<span className="text-sm font-normal text-slate-500">/mo</span></p>
+                <p className="mt-2 text-xs text-slate-500">{tier.maxProjects} projects · {tier.maxUsers} users</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 px-4 py-8 text-center text-sm text-slate-500">
+        <p>NirmanTrack — Transparent infrastructure progress management</p>
+      </footer>
     </div>
   );
 }

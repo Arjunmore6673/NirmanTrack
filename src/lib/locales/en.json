@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "NirmanTrack",
+    "tagline": "Construction Progress Management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "reports": "Reports",
+    "materials": "Materials",
+    "photos": "Photos",
+    "approvals": "Approvals",
+    "users": "Users",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "welcome": "Welcome back"
+  },
+  "dashboard": {
+    "title": "Supervisor Dashboard",
+    "totalProjects": "Total Projects",
+    "delayedProjects": "Delayed",
+    "dailyActivity": "Today's Reports",
+    "pendingApprovals": "Pending Approvals",
+    "completionRate": "Avg Completion",
+    "recentActivity": "Recent Activity"
+  },
+  "projects": {
+    "title": "Projects",
+    "new": "New Project",
+    "type": "Project Type",
+    "location": "Location",
+    "timeline": "Timeline",
+    "contractor": "Contractor",
+    "progress": "Progress",
+    "status": "Status",
+    "assignEngineers": "Assign Engineers"
+  },
+  "reports": {
+    "title": "Daily Reports",
+    "new": "New Report",
+    "submit": "Submit Report",
+    "date": "Date",
+    "siteLocation": "Site Location",
+    "workCategory": "Work Category",
+    "progressPct": "Progress %",
+    "weather": "Weather",
+    "delayReason": "Delay Reason",
+    "notes": "Notes",
+    "photos": "Photos",
+    "gpsVerified": "GPS Verified",
+    "offlineSaved": "Saved offline — will sync when online",
+    "capturePhoto": "Capture Photo",
+    "liveCameraOnly": "Live camera capture required"
+  },
+  "materials": {
+    "title": "Material Tracking",
+    "incoming": "Incoming",
+    "usage": "Usage",
+    "balance": "Balance",
+    "vendor": "Vendor",
+    "quantity": "Quantity",
+    "shortage": "Low Stock Alert"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "approve": "Approve",
+    "reject": "Reject",
+    "export": "Export",
+    "loading": "Loading...",
+    "noData": "No data found",
+    "offline": "You are offline",
+    "online": "Back online",
+    "sync": "Sync Now",
+    "search": "Search"
+  }
+}
