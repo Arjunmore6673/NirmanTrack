@@ -1,0 +1,184 @@
+Build a mobile-first SaaS platform for construction project reporting and infrastructure progress management focused on Indian government and contractor workflows.
+Target Users
+	• Site Engineers
+	• Contractors
+	• Government Supervisors
+	• Project Managers
+	• Municipal/PWD Officers
+	• Infrastructure Companies
+Problem Statement
+Construction and government infrastructure projects currently rely on:
+	• Manual registers
+	• Excel sheets
+	• WhatsApp photo sharing
+	• Delayed reporting
+	• Fake progress updates
+	• Paper approvals
+	• Material tracking issues
+The system should digitize daily site reporting and make project monitoring simple, fast, and verifiable.
+Core Product Vision
+A simple field-reporting application where site engineers can:
+	• Visit construction sites
+	• Upload work progress
+	• Add material entries
+	• Capture GPS-tagged photos
+	• Submit daily reports
+	• Auto-generate PDFs
+	• Allow supervisors to track project progress in real time
+The application should be optimized for:
+	• Mobile usage
+	• Low-tech users
+	• Poor internet connectivity
+	• Fast data entry
+
+Core Features
+1. Project Management
+	• Create projects
+	• Assign engineers
+	• Define project type:
+		○ Road
+		○ Bridge
+		○ Pipeline
+		○ Building
+		○ Drainage
+		○ Smart city
+	• Add project timeline
+	• Add contractor information
+	• Add location coordinates
+
+2. Daily Site Reporting
+Site engineer should be able to:
+	• Select project
+	• Add today’s progress
+	• Enter completed work quantity
+	• Add remarks
+	• Upload photos/videos
+	• Submit report
+Fields:
+	• Date
+	• Site location
+	• Work category
+	• Progress percentage
+	• Weather condition
+	• Delay reason
+	• Notes
+
+3. GPS & Timestamp Verification
+Every report must include:
+	• GPS coordinates
+	• Timestamp
+	• Device info
+	• Live camera capture support
+Prevent:
+	• Fake reporting
+	• Old image uploads
+	• Offsite submissions
+
+4. Material Tracking
+Track:
+	• Cement
+	• Steel
+	• Sand
+	• Gravel
+	• Concrete
+	• Pipes
+	• Fuel
+	• Machinery usage
+Features:
+	• Incoming material entries
+	• Usage logs
+	• Vendor details
+	• Quantity tracking
+	• Material balance
+
+5. Photo Documentation
+	• Before/after comparison
+	• Daily progress gallery
+	• Site timeline
+	• Geo-tagged images
+	• Compression for low bandwidth
+
+6. PDF Auto Report Generation
+Generate:
+	• Daily reports
+	• Weekly reports
+	• Monthly reports
+	• Material reports
+	• Inspection reports
+Export:
+	• PDF
+	• Excel
+
+7. Supervisor Dashboard
+Dashboard should show:
+	• Total projects
+	• Delayed projects
+	• Daily activity
+	• Pending approvals
+	• Material usage
+	• Completion percentage
+	• Engineer productivity
+Include charts and project maps.
+
+8. Notifications & Alerts
+	• Daily submission reminders
+	• Delay alerts
+	• Missing report alerts
+	• Material shortage alerts
+	• Approval pending notifications
+Support:
+	• Push notifications
+	• WhatsApp integration
+	• Email alerts
+
+9. Offline Mode
+The app should work in remote construction areas.
+Features:
+	• Offline form filling
+	• Auto sync when internet available
+	• Cached project data
+
+10. Multi-language Support
+Support:
+	• English
+	• Hindi
+	• Marathi
+Voice input support preferred.
+
+User Roles
+Admin
+	• Manage projects
+	• Manage users
+	• View analytics
+Site Engineer
+	• Submit reports
+	• Upload images
+	• Update materials
+Supervisor
+	• Approve reports
+	• Monitor progress
+	• Generate summaries
+Contractor
+	• View assigned projects
+	• Track billing/progress
+Business Model
+SaaS subscription pricing:
+	• Small contractors
+	• Medium infra companies
+	• Government departments
+Potential pricing:
+	• ₹2,000/month to ₹1,00,000/month depending on scale
+
+Important Product Goal
+The system should drastically reduce:
+	• Manual paperwork
+	• Fake reporting
+	• Delayed updates
+	• Material leakage
+	• Approval delays
+while improving:
+	• Transparency
+	• Real-time visibility
+	• Accountability
+	• Productivity
+The product should feel lightweight, practical, and optimized specifically for Indian construction and government infrastructure workflows.
